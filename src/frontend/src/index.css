@@ -1,0 +1,481 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "Satoshi";
+    --font-mono: "Geist Mono";
+    --radius: 0.5rem;
+
+    /* Background: cool blue-tinted off-white */
+    --background: 0.975 0.007 238;
+    --foreground: 0.14 0.022 238;
+
+    /* Card: pure white, very slightly warm */
+    --card: 1.0 0.002 240;
+    --card-foreground: 0.14 0.022 238;
+    --popover: 1.0 0.002 240;
+    --popover-foreground: 0.14 0.022 238;
+
+    /* Primary: richer, deeper ocean blue */
+    --primary: 0.36 0.18 242;
+    --primary-foreground: 0.98 0.004 240;
+
+    /* Secondary: soft blue-grey wash */
+    --secondary: 0.93 0.012 236;
+    --secondary-foreground: 0.24 0.022 236;
+
+    /* Muted: barely-there blue tint */
+    --muted: 0.91 0.009 236;
+    --muted-foreground: 0.46 0.012 236;
+
+    /* Accent: vibrant saturated teal */
+    --accent: 0.54 0.2 165;
+    --accent-foreground: 0.98 0.004 165;
+
+    /* Destructive */
+    --destructive: 0.52 0.24 24;
+    --destructive-foreground: 0.98 0.004 24;
+
+    /* Borders & ring */
+    --border: 0.86 0.01 234;
+    --input: 0.86 0.01 234;
+    --ring: 0.36 0.18 242;
+
+    /* Charts */
+    --chart-1: 0.64 0.23 38;
+    --chart-2: 0.54 0.2 165;
+    --chart-3: 0.36 0.18 242;
+    --chart-4: 0.82 0.2 82;
+    --chart-5: 0.76 0.2 68;
+
+    /* Sidebar: slightly deeper so it stands out as its own zone */
+    --sidebar: 0.965 0.01 240;
+    --sidebar-foreground: 0.14 0.022 238;
+    --sidebar-primary: 0.36 0.18 242;
+    --sidebar-primary-foreground: 0.98 0.004 240;
+    --sidebar-accent: 0.54 0.2 165;
+    --sidebar-accent-foreground: 0.14 0.022 165;
+    --sidebar-border: 0.86 0.01 234;
+    --sidebar-ring: 0.36 0.18 242;
+
+    /* Success / Warning */
+    --success: 0.56 0.18 145;
+    --success-foreground: 0.98 0.004 145;
+    --warning: 0.76 0.2 68;
+    --warning-foreground: 0.14 0.02 68;
+  }
+
+  .dark {
+    /* Deep warm charcoal (amber-tinted) — premium feel */
+    --background: 0.11 0.022 48;
+    --foreground: 0.94 0.008 58;
+
+    /* Card: slightly lighter, warm */
+    --card: 0.155 0.024 50;
+    --card-foreground: 0.94 0.008 58;
+    --popover: 0.155 0.024 50;
+    --popover-foreground: 0.94 0.008 58;
+
+    /* Primary: warm amber-gold — luxury, low eye strain */
+    --primary: 0.72 0.18 72;
+    --primary-foreground: 0.11 0.022 70;
+
+    /* Secondary */
+    --secondary: 0.2 0.026 50;
+    --secondary-foreground: 0.86 0.008 58;
+
+    /* Muted */
+    --muted: 0.2 0.026 50;
+    --muted-foreground: 0.52 0.012 54;
+
+    /* Accent: vivid cyan for contrast and flair */
+    --accent: 0.65 0.2 198;
+    --accent-foreground: 0.97 0.004 198;
+
+    /* Destructive */
+    --destructive: 0.52 0.24 24;
+    --destructive-foreground: 0.94 0.008 24;
+
+    /* Borders & ring */
+    --border: 0.24 0.028 50;
+    --input: 0.24 0.028 50;
+    --ring: 0.72 0.18 72;
+
+    /* Charts */
+    --chart-1: 0.72 0.18 72;
+    --chart-2: 0.65 0.2 198;
+    --chart-3: 0.55 0.18 242;
+    --chart-4: 0.82 0.2 82;
+    --chart-5: 0.76 0.2 68;
+
+    /* Sidebar: slightly deeper than card */
+    --sidebar: 0.13 0.022 50;
+    --sidebar-foreground: 0.94 0.008 58;
+    --sidebar-primary: 0.72 0.18 72;
+    --sidebar-primary-foreground: 0.11 0.022 70;
+    --sidebar-accent: 0.65 0.2 198;
+    --sidebar-accent-foreground: 0.94 0.008 198;
+    --sidebar-border: 0.22 0.026 50;
+    --sidebar-ring: 0.72 0.18 72;
+
+    /* Success / Warning */
+    --success: 0.58 0.18 145;
+    --success-foreground: 0.11 0.022 145;
+    --warning: 0.76 0.18 68;
+    --warning-foreground: 0.11 0.022 68;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Refined keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid oklch(var(--ring) / 0.75);
+    outline-offset: 2px;
+    border-radius: calc(var(--radius) - 2px);
+  }
+}
+
+@layer utilities {
+  /* ── Transitions ──────────────────────────────────── */
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-fast {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-colors-smooth {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color
+      0.25s ease;
+  }
+
+  /* ── Skeleton ─────────────────────────────────────── */
+  .skeleton {
+    @apply bg-muted animate-skeleton-pulse rounded-lg;
+  }
+
+  /* ── Card Elevation System ────────────────────────── */
+  /* Level 1 — resting state */
+  .card-subtle {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 80, 0.06), 0 1px 2px -1px
+      rgba(0, 0, 80, 0.06);
+    transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s
+      cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+  }
+
+  /* Level 2 — prominent panels */
+  .card-elevated {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: 0 4px 10px -1px rgba(0, 0, 80, 0.1), 0 2px 4px -2px
+      rgba(0, 0, 80, 0.08), 0 0 0 1px rgba(0, 0, 80, 0.03);
+    transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Level 3 — interactive / clickable */
+  .card-interactive {
+    @apply bg-card border border-border rounded-xl cursor-pointer;
+    box-shadow: 0 2px 5px -1px rgba(0, 0, 80, 0.08), 0 1px 3px -1px
+      rgba(0, 0, 80, 0.06);
+    transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s
+      cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease, border-color
+      0.25s ease;
+  }
+
+  .card-interactive:hover {
+    box-shadow: 0 10px 22px -3px rgba(0, 0, 80, 0.13), 0 5px 10px -3px
+      rgba(0, 0, 80, 0.08), 0 0 0 1px rgba(0, 0, 120, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .card-interactive:active {
+    transform: translateY(0px);
+    box-shadow: 0 3px 8px -2px rgba(0, 0, 80, 0.1), 0 1px 3px -1px
+      rgba(0, 0, 80, 0.07);
+  }
+
+  /* Auth form card — deep elevation + subtle ring */
+  .card-auth {
+    @apply bg-card border border-border rounded-2xl p-8;
+    box-shadow:
+      0 0 0 1px oklch(var(--border)),
+      0 4px 6px -1px rgba(0, 0, 0, 0.07),
+      0 12px 28px -6px rgba(0, 0, 0, 0.12),
+      0 24px 48px -12px rgba(0, 0, 0, 0.08);
+  }
+
+  /* ── Button Enhancements ──────────────────────────── */
+  .btn-primary-enhanced {
+    @apply bg-primary text-primary-foreground font-semibold rounded-lg px-5 py-2.5;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform
+      0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px -1px oklch(var(--primary) / 0.35), 0 1px 3px -1px
+      oklch(var(--primary) / 0.25);
+  }
+
+  .btn-primary-enhanced:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px -2px oklch(var(--primary) / 0.4), 0 2px 6px -1px
+      oklch(var(--primary) / 0.3);
+  }
+
+  .btn-primary-enhanced:active {
+    transform: translateY(0px);
+    box-shadow: 0 1px 3px -1px oklch(var(--primary) / 0.3);
+  }
+
+  /* Full-width auth button */
+  .btn-auth {
+    @apply w-full h-12 rounded-xl font-semibold text-sm tracking-wide;
+    @apply bg-primary text-primary-foreground;
+    @apply transition-all duration-200;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-auth:hover:not(:disabled) {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .btn-auth:active:not(:disabled) {
+    transform: translateY(0px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-auth:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+
+  /* ── Input Enhancements ───────────────────────────── */
+  .input-enhanced {
+    @apply h-11 rounded-xl border border-input bg-muted/40 px-3 text-sm text-foreground;
+    @apply placeholder:text-muted-foreground;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color
+      0.2s ease;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 80, 0.04);
+  }
+
+  .input-enhanced:focus {
+    @apply outline-none border-primary/60;
+    background-color: oklch(var(--card));
+    box-shadow: 0 0 0 3px oklch(var(--ring) / 0.15), 0 1px 2px 0
+      rgba(0, 0, 80, 0.04);
+  }
+
+  .input-enhanced.error {
+    @apply border-destructive/70 bg-destructive/5;
+  }
+
+  .input-enhanced.error:focus {
+    box-shadow: 0 0 0 3px oklch(var(--destructive) / 0.15);
+  }
+
+  /* ── Typography Utilities ─────────────────────────── */
+  .metric-display {
+    @apply text-5xl font-bold font-display text-foreground;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .metric-label {
+    @apply text-xs font-semibold uppercase text-muted-foreground;
+    letter-spacing: 0.08em;
+  }
+
+  .section-heading {
+    @apply text-lg font-semibold font-display text-foreground;
+    letter-spacing: -0.01em;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold font-display text-foreground;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Status Indicators ────────────────────────────── */
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full flex-shrink-0;
+  }
+
+  .status-dot-on {
+    @apply status-dot;
+    background-color: oklch(0.56 0.18 145);
+    box-shadow: 0 0 0 3px oklch(0.56 0.18 145 / 0.18);
+  }
+
+  .status-dot-off {
+    @apply status-dot;
+    background-color: oklch(var(--muted-foreground) / 0.45);
+  }
+
+  .status-dot-active {
+    @apply status-dot;
+    background-color: oklch(var(--accent));
+    box-shadow: 0 0 0 3px oklch(var(--accent) / 0.18);
+  }
+
+  /* ── Badge Styles ─────────────────────────────────── */
+  .badge-on {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+    background-color: oklch(0.56 0.18 145 / 0.14);
+    color: oklch(0.42 0.16 145);
+    border: 1px solid oklch(0.56 0.18 145 / 0.22);
+  }
+
+  .badge-off {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+    background-color: oklch(var(--muted) / 0.6);
+    color: oklch(var(--muted-foreground));
+    border: 1px solid oklch(var(--border));
+  }
+
+  .badge-active {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+    background-color: oklch(var(--accent) / 0.14);
+    color: oklch(var(--accent));
+    border: 1px solid oklch(var(--accent) / 0.22);
+  }
+
+  /* ── Nav Link Enhancement ─────────────────────────── */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium;
+    color: oklch(var(--sidebar-foreground) / 0.72);
+    border-left: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s
+      ease, box-shadow 0.2s ease;
+  }
+
+  .nav-link:hover {
+    background-color: oklch(var(--sidebar-primary) / 0.08);
+    color: oklch(var(--sidebar-foreground));
+    border-left-color: oklch(var(--sidebar-primary) / 0.3);
+  }
+
+  .nav-link.active {
+    background-color: oklch(var(--sidebar-primary) / 0.12);
+    color: oklch(var(--sidebar-primary));
+    border-left-color: oklch(var(--sidebar-primary));
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px oklch(var(--sidebar-primary) / 0.08);
+  }
+
+  /* ── Page Section Zone ────────────────────────────── */
+  .section-alt {
+    @apply bg-muted/30;
+  }
+
+  /* ── Text Gradient ────────────────────────────────── */
+  .text-gradient-primary {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(var(--accent))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Scrollbar Thin ───────────────────────────────── */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: oklch(var(--border));
+    border-radius: 9999px;
+  }
+
+  /* ── Glass Panel ──────────────────────────────────── */
+  .glass-panel {
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    background-color: oklch(var(--card) / 0.85);
+    border: 1px solid oklch(var(--border) / 0.6);
+  }
+
+  /* ── Entrance Animations ──────────────────────────── */
+  .fade-in {
+    @apply animate-fade-in;
+  }
+
+  .slide-up {
+    @apply animate-slide-up;
+  }
+
+  .scale-in {
+    @apply animate-scale-in;
+  }
+
+  .stagger-item {
+    @apply transition-smooth;
+  }
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* ── Reduced Motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

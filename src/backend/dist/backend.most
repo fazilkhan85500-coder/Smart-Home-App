@@ -1,0 +1,118 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DeviceId__1070329771 = DeviceId__795919761;
+type DeviceId__138285324 = DeviceId__795919761;
+type DeviceId__43858647 = DeviceId__795919761;
+type DeviceId__795919761 = Nat;
+type DeviceSetting__89389997 = {key : Text; value : Text};
+type DeviceType__528544027 = {#appliance; #fan; #light; #security};
+type Device__540139731 =
+  {
+    deviceType : DeviceType__528544027;
+    id : DeviceId__43858647;
+    var isActive : Bool;
+    var isOnline : Bool;
+    var lastUpdated : Timestamp__625097280;
+    var name : Text;
+    var room : Text;
+    var settings : [DeviceSetting__89389997]
+  };
+type Device__645364321 = Device__540139731;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NotificationId__307495059 = Nat;
+type NotificationId__64227706 = NotificationId__307495059;
+type NotificationType__185411214 = {#device; #info; #security};
+type Notification__605184881 = Notification__766161334;
+type Notification__766161334 =
+  {
+    deviceId : ?DeviceId__1070329771;
+    id : NotificationId__64227706;
+    var isRead : Bool;
+    message : Text;
+    notifType : NotificationType__185411214;
+    timestamp : Timestamp__184564705;
+    title : Text
+  };
+type RecurrenceType__600757770 = {#daily; #once; #weekdays; #weekends};
+type ScheduleAction__242857493 =
+  {#setSetting : {key : Text; value : Text}; #turnOff; #turnOn};
+type ScheduleId__346114795 = Nat;
+type ScheduleId__705428207 = ScheduleId__346114795;
+type Schedule__258329438 = Schedule__980355502;
+type Schedule__980355502 =
+  {
+    var action : ScheduleAction__242857493;
+    var createdAt : Timestamp__705651037;
+    var deviceId : DeviceId__138285324;
+    id : ScheduleId__705428207;
+    var isActive : Bool;
+    var recurrence : RecurrenceType__600757770;
+    var timeHour : Nat;
+    var timeMinute : Nat;
+    var title : Text;
+    userId : UserId__671780431
+  };
+type SessionToken__701769829 = Text;
+type SessionToken__731358949 = SessionToken__701769829;
+type Session__69180279 = Session__71599859;
+type Session__71599859 =
+  {
+    var createdAt : Timestamp__608627923;
+    token : SessionToken__731358949;
+    userId : UserId__911210446
+  };
+type Timestamp__184564705 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__608627923 = Timestamp__301639476;
+type Timestamp__625097280 = Timestamp__301639476;
+type Timestamp__705651037 = Timestamp__301639476;
+type UserId__158757552 = Text;
+type UserId__671780431 = UserId__158757552;
+type UserId__911210446 = UserId__158757552;
+type User__150061459 = User__455962502;
+type User__455962502 =
+  {
+    var createdAt : Timestamp__608627923;
+    var email : Text;
+    id : UserId__911210446;
+    var name : Text;
+    var passwordHash : Text;
+    var themePreference : Text
+  };
+actor {
+  stable devices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Device__645364321]];
+      var elementIndex : Nat__490723111
+    };
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__605184881]];
+      var elementIndex : Nat__490723111
+    };
+  stable schedules :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Schedule__258329438]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessions :
+    {
+      var root : Node__46230540<Text, Session__69180279>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<Text, User__150061459>;
+      var size : Nat__490723111
+    }
+};

@@ -1,0 +1,170 @@
+type UserInfo = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: UserId;
+   name: text;
+   themePreference: text;
+ };
+type UserId = text;
+type UpdateScheduleRequest = 
+ record {
+   action: opt ScheduleAction;
+   deviceId: opt DeviceId;
+   id: ScheduleId;
+   isActive: opt bool;
+   recurrence: opt RecurrenceType;
+   timeHour: opt nat;
+   timeMinute: opt nat;
+   title: opt text;
+ };
+type UpdateDeviceRequest = 
+ record {
+   id: DeviceId;
+   isActive: opt bool;
+   isOnline: opt bool;
+   name: opt text;
+   room: opt text;
+   settings: opt vec DeviceSetting;
+ };
+type Timestamp = int;
+type SimpleResult = 
+ variant {
+   err: text;
+   ok;
+ };
+type SessionToken = text;
+type ScheduleResult = 
+ variant {
+   err: text;
+   ok: ScheduleInfo;
+ };
+type ScheduleInfo = 
+ record {
+   action: ScheduleAction;
+   createdAt: Timestamp;
+   deviceId: DeviceId;
+   id: ScheduleId;
+   isActive: bool;
+   recurrence: RecurrenceType;
+   timeHour: nat;
+   timeMinute: nat;
+   title: text;
+   userId: UserId;
+ };
+type ScheduleId = nat;
+type ScheduleAction = 
+ variant {
+   setSetting: record {
+                 key: text;
+                 value: text;
+               };
+   turnOff;
+   turnOn;
+ };
+type RecurrenceType = 
+ variant {
+   daily;
+   once;
+   weekdays;
+   weekends;
+ };
+type NotificationType = 
+ variant {
+   device;
+   info;
+   security;
+ };
+type NotificationInfo = 
+ record {
+   deviceId: opt DeviceId;
+   id: NotificationId;
+   isRead: bool;
+   message: text;
+   notifType: NotificationType;
+   timestamp: Timestamp;
+   title: text;
+ };
+type NotificationId = nat;
+type DevicesByRoom = 
+ record {
+   devices: vec DeviceInfo;
+   room: text;
+ };
+type DeviceType = 
+ variant {
+   appliance;
+   fan;
+   light;
+   security;
+ };
+type DeviceSetting = 
+ record {
+   key: text;
+   value: text;
+ };
+type DeviceResult = 
+ variant {
+   err: text;
+   ok: DeviceInfo;
+ };
+type DeviceInfo = 
+ record {
+   deviceType: DeviceType;
+   id: DeviceId;
+   isActive: bool;
+   isOnline: bool;
+   lastUpdated: Timestamp;
+   name: text;
+   room: text;
+   settings: vec DeviceSetting;
+ };
+type DeviceId = nat;
+type AuthResult = 
+ variant {
+   err: text;
+   ok: record {
+         token: SessionToken;
+         user: UserInfo;
+       };
+ };
+type AddScheduleRequest = 
+ record {
+   action: ScheduleAction;
+   deviceId: DeviceId;
+   recurrence: RecurrenceType;
+   timeHour: nat;
+   timeMinute: nat;
+   title: text;
+ };
+type AddDeviceRequest = 
+ record {
+   deviceType: DeviceType;
+   name: text;
+   room: text;
+   settings: vec DeviceSetting;
+ };
+service : {
+  addDevice: (token: text, req: AddDeviceRequest) -> (DeviceResult);
+  addSchedule: (token: text, req: AddScheduleRequest) -> (ScheduleResult);
+  deleteDevice: (token: text, id: nat) -> (SimpleResult);
+  deleteSchedule: (token: text, id: nat) -> (SimpleResult);
+  dismissNotification: (token: text, id: nat) -> (SimpleResult);
+  getDevice: (token: text, id: nat) -> (opt DeviceInfo);
+  getDevices: (token: text) -> (vec DeviceInfo);
+  getDevicesByRoom: (token: text) -> (vec DevicesByRoom);
+  getMe: (token: text) -> (opt UserInfo);
+  getNotifications: (token: text) -> (vec NotificationInfo);
+  getSchedules: (token: text) -> (vec ScheduleInfo);
+  getThemePreference: (token: text) -> (opt text);
+  login: (email: text, password: text) -> (AuthResult);
+  logout: (token: text) -> (SimpleResult);
+  markNotificationRead: (token: text, id: nat) -> (SimpleResult);
+  register: (email: text, name: text, password: text) -> (AuthResult);
+  saveThemePreference: (token: text, theme: text) -> (SimpleResult);
+  updateDevice: (token: text, req: UpdateDeviceRequest) -> (DeviceResult);
+  updateProfile: (token: text, newName: text, newEmail: text) ->
+   (SimpleResult);
+  updateSchedule: (token: text, req: UpdateScheduleRequest) ->
+   (ScheduleResult);
+}

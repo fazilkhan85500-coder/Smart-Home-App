@@ -1,0 +1,25 @@
+{
+  "overview": "A modern Smart Home Application for controlling and monitoring IoT devices. Features phone + OTP authentication, a room-grouped device dashboard, full device management (lights, fans, appliances, security), real-time notifications, and a switchable light/dark theme — all in a clean, responsive design.",
+  "features": [
+    "Phone number + OTP login and registration",
+    "Dashboard with devices grouped by room",
+    "Device management: lights, fans, appliances, security systems",
+    "Toggle devices and update settings in real time",
+    "Alert and notification panel with unread badge",
+    "Light/dark theme toggle with user preference persistence",
+    "Responsive sidebar navigation for mobile and desktop",
+    "Profile and settings page"
+  ],
+  "category": "productivity",
+  "tags": [
+    "smart-home",
+    "iot",
+    "dashboard",
+    "device-management",
+    "dark-mode",
+    "notifications",
+    "motoko",
+    "react"
+  ],
+  "last_updated": "2026-04-10T05:57:03.135Z"
+}
